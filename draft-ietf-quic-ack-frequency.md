@@ -396,9 +396,8 @@ Unreported Missing:
   Missing that have not yet been received.
 
 An endpoint that receives an ACK_FREQUENCY frame with a non-zero Reordering
-Threshold value SHOULD send an immediate ACK whenever it receives an ack-eliciting,
-out-of order packet whose packet number is outside the reordering window of the peer,
-when:
+Threshold value SHOULD send an immediate ACK whenever it receives an ack-eliciting
+packet and one of the following conditions is met:
 
 - The difference between the smallest Unreported Missing packet and the
   Largest Unacked packet is greater than or equal to the Reordering
