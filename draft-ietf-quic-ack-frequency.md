@@ -182,7 +182,7 @@ ACK frames. These frames are the ACK_FREQUENCY frame
 
 Endpoints advertise their support for receiving ACK_FREQUENCY and IMMEDIATE_ACK
 frames as described in this document by sending the following transport
-parameter ({{Section 7.2 of QUIC-TRANSPORT}}):
+parameter ({{Section 7.4 of QUIC-TRANSPORT}}):
 
 min_ack_delay (0xff04de1b):
 
@@ -497,7 +497,7 @@ in response, as stated in {{Section 13.2.2 of QUIC-TRANSPORT}}.
 
 After requesting an update to the data receivers's max_ack_delay, a data sender
 can use this new value in later computations of its Probe Timeout (PTO) period;
-see {{Section 5.2.1 of QUIC-RECOVERY}}.
+see {{Section 6.2.1 of QUIC-RECOVERY}}.
 
 Until the packet carrying the ACK_FREQUENCY frame is acknowledged, the endpoint
 MUST use the greater of the current max_ack_delay and the value that is in flight
