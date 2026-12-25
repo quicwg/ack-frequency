@@ -509,6 +509,13 @@ flight at any given time, this extension does not prohibit having more than one
 in flight. When using max_ack_delay for PTO computations, endpoints MUST use
 the maximum of the current value and all those in flight.
 
+The data sender MUST use the same value to limit the acknowledgment delay when
+adjusting RTT samples ({{Section 5.3 of QUIC-RECOVERY}}) and to compute the
+persistent congestion duration ({{Section 7.6.1 of QUIC-RECOVERY}}). After
+requesting a smaller max_ack_delay, it can still receive ACK frames that the
+peer sent before receiving the ACK_FREQUENCY frame, and that were delayed by the
+previous, larger value.
+
 When the number of in-flight ack-eliciting packets is larger than the
 ACK-Eliciting Threshold, an endpoint can expect that the peer will not need to
 wait for its max_ack_delay period before sending an acknowledgment. In such
