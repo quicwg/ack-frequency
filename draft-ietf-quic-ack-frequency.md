@@ -547,7 +547,7 @@ A data sender can set the Requested Max Ack Delay value
 to no more than the estimated round trip time.
 The sender can also improve feedback and robustness to
 variation in the path RTT by setting the Ack-Eliciting Threshold
-to a value no larger than number of maximum-sized packets that fit
+to a value smaller than the number of maximum-sized packets that fit
 into the current congestion window.
 Alternatively, a sender can send an IMMEDIATE_ACK frame if no acknowledgement
 has been received for more than one round trip time.  If the
