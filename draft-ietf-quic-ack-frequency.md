@@ -468,7 +468,9 @@ reordering, the sequence in {{ack-reordering-5}} would occur:
 If the Ack-Eliciting Threshold is larger than 1, an endpoint SHOULD send
 an immediate acknowledgement when a packet marked with the ECN Congestion
 Experienced (CE) {{?RFC3168}} codepoint in the IP header is received and
-the previously received packet was not marked CE. From there on, if multiple
+the previously received packet was not marked CE. If the CE-marked packet is not
+ack-eliciting, the immediate acknowledgement is sent when the next ack-eliciting
+packet is received. From there on, if multiple
 consecutive CE-marked packets are received or only non-CE-marked packet received,
 the endpoint resumes sending acknowledgements based on the Ack-Eliciting
 Threshold or max_ack_delay. Therefore, CE-marking only triggers an immediate
