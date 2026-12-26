@@ -509,15 +509,15 @@ flight at any given time, this extension does not prohibit having more than one
 in flight. When using max_ack_delay for PTO computations, endpoints MUST use
 the maximum of the current value and all those in flight.
 
-When the number of in-flight ack-eliciting packets is larger than the
-ACK-Eliciting Threshold, an endpoint can expect that the peer will not need to
-wait for its max_ack_delay period before sending an acknowledgment. In such
-cases, the endpoint MAY exclude the peer's max_ack_delay from its PTO
-calculation.  When Reordering Threshold is set to 0 and loss prevents the peer
-from receiving enough packets to trigger an immediate acknowledgment, the receiver
-will wait max_ack_delay, increasing the chances of a premature PTO.
-Therefore, if Reordering Threshold is set to 0, the PTO MUST be larger than the
-peer's max_ack_delay.
+When the number of in-flight ack-eliciting packets is at least the sum of the
+Ack-Eliciting Threshold and the Reordering Threshold, the peer sends an immediate
+acknowledgment even if some of these packets are lost, as long as it receives the
+last one. In such cases, the endpoint MAY exclude the peer's max_ack_delay from
+its PTO calculation. When the Reordering Threshold is set to 0, a gap doesn't
+trigger an immediate acknowledgment, and the endpoint MUST NOT exclude
+max_ack_delay. While ACK_FREQUENCY frames are in flight, the endpoint MUST NOT
+exclude max_ack_delay unless both the current thresholds and all those in flight
+allow it.
 
 When sending PTO packets, one can include an IMMEDIATE_ACK frame to elicit an
 immediate acknowledgment. This avoids delaying acknowledgements of PTO packets
