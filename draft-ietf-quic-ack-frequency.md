@@ -515,7 +515,9 @@ acknowledgment even if some of these packets are lost, as long as it receives th
 last one. In such cases, the endpoint MAY exclude the peer's max_ack_delay from
 its PTO calculation. When the Reordering Threshold is set to 0, a gap doesn't
 trigger an immediate acknowledgment, and the endpoint MUST NOT exclude
-max_ack_delay.
+max_ack_delay. While ACK_FREQUENCY frames are in flight, the endpoint MUST NOT
+exclude max_ack_delay unless both the current thresholds and all those in flight
+allow it.
 
 When sending PTO packets, one can include an IMMEDIATE_ACK frame to elicit an
 immediate acknowledgment. This avoids delaying acknowledgements of PTO packets
